@@ -15,6 +15,13 @@ function toggle(rule) {
         preserveScroll: true,
     });
 }
+
+// Человекочитаемый вид конфигурации: ключ: значение (списки — через запятую).
+function formatConfig(config) {
+    return Object.entries(config)
+        .map(([key, value]) => `${key}: ${Array.isArray(value) ? value.join(', ') : value}`)
+        .join('\n');
+}
 </script>
 
 <template>
@@ -70,9 +77,9 @@ function toggle(rule) {
                                 обновлено {{ new Date(rule.updated_at).toLocaleString('ru-RU') }}
                             </span>
                         </div>
-                        <div class="text-xs text-gray-500">
+                        <div class="text-xs text-gray-500 min-w-0">
                             Конфигурация:
-                            <pre class="mt-1 inline-block bg-gray-50 rounded px-2 py-1 text-gray-600">{{ JSON.stringify(rule.config) }}</pre>
+                            <pre class="mt-1 block bg-gray-50 rounded px-2 py-1.5 text-gray-600 whitespace-pre-wrap break-words">{{ formatConfig(rule.config) }}</pre>
                         </div>
                     </div>
 
